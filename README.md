@@ -17,7 +17,9 @@ A telepítés nélküli bemutatóhoz meg kell nyitni a letöltött projekt [W04_
 
 Az **A** oszlopban narancssárga háttér és szaggatott aláhúzás, a **B** oszlopban zöld háttér és folytonos aláhúzás jelöli az eltéréseket. A nyilakkal az előző vagy a következő eltéréshez lehet ugrani. A **Közös részek kiemelése** kapcsoló kékkel jelöli az egyezéseket. Az **Összesítő** nézetben ugyanezeknek a megbeszéléseknek a rövid összefoglalói hasonlíthatók össze.
 
-Az **5 példa ellenőrzése** gomb a beépített mintaadatokon futtatja a felületi teszteket. A bejelentkezés és a fiókváltás ellenőrzéséhez a teljes alkalmazást kell elindítani.
+Az oszlopok fejlécében a dátum mellett a szavak és a karakterek száma is látható. A két átirat egyenként 38 szóból áll, a szóegyezés **87%**. Az összesítőkre váltva mindkét oldalon 14 szó jelenik meg, a szóegyezés pedig **64%**. A négy változás a rövidebb szövegekben nagyobb arányt képvisel.
+
+Az **5 példa ellenőrzése** gomb a beépített mintaadatokon futtatja a felületi teszteket. A számlálók és a százalékos értékek külön ellenőrizhetők a [mérési eredmények](#a-számlálók-ellenőrzése) alapján. A bejelentkezés és a fiókváltás ellenőrzéséhez a teljes alkalmazást kell elindítani.
 
 ## A teljes alkalmazás telepítése és indítása
 
@@ -86,15 +88,30 @@ Ha a pontos illesztéshez szükséges táblázat mérete meghaladná a kétmilli
 
 A megjelenítéshez szövegcsomópontokat és a `textContent` tulajdonságot használtam. Így az átiratban szereplő HTML-jelöléseket a böngésző szövegként kezeli. Új megbeszélés kiválasztásakor a kliens megszakítja az előző lekéréseket, hogy a későn érkező válaszok ne írják felül az aktuális eredményt.
 
+### Szó- és karakterszám
+
+Mindkét oszlopban az éppen megjelenített szöveget vettem alapul. A szavak számának meghatározásakor a számokat is figyelembe vettem, az önálló írásjeleket kihagytam. A karakterszám a szóközöket, az írásjeleket és a sortöréseket is tartalmazza. A sorvégek egységesítése után minden sortörés egy karakternek számít.
+
+### A szóegyezés számítása
+
+Azt mértem, hogy a két szövegben szereplő szavak mekkora részét tudta az algoritmus azonos sorrendben párosítani. Minden egyező szópár egy szót képvisel az A és egyet a B oszlopban.
+
+**Szóegyezés = 2 × egyező szópárok száma / (A szószáma + B szószáma) × 100%**
+
+A vacsora két átiratában 38 szóból 33 egyezik. Ez kerekítve **87%**. Az összesítőkben 14 szóból 9 egyezik, ami **64%**. A felület mindkét esetben négy eltérést jelez, mert egyetlen kiemelt szakasz több szót is tartalmazhat.
+
+A százalék a szavak sorrendjét is figyelembe veszi. Az írásjelek eltérése a szövegben látható marad, ezért 100%-os szóegyezés mellett is előfordulhat kiemelés. Ha valamelyik szöveg hiányzik, vagy a két szövegben összesen egyetlen beszámítható szó sincs, a felület nem jelez százalékot.
+
 ### Új és módosított fájlok
 
 | Fájl | Módosítás |
 | --- | --- |
 | [index.html](MeetingNotes_HTML5/index.html) | Az új menüpont, a két legördülő lista, a nézetváltó és az eredményoszlopok kialakítása. |
 | [app.js](MeetingNotes_HTML5/js/app.js) | Az új nézet összekapcsolása a navigációval és a meglévő munkamenettel. A tartalom törlése kijelentkezéskor és a nézet elhagyásakor. |
-| [compare.js](MeetingNotes_HTML5/js/compare.js) | Új modul a párhuzamos lekérésekhez, a szövegek összevetéséhez, a kiemeléshez, a léptetéshez és a hibakezeléshez. |
+| [compare.js](MeetingNotes_HTML5/js/compare.js) | A párhuzamos lekérések, a szövegillesztés, a kiemelés, a léptetés és a hibakezelés mellett itt valósítottam meg a szó- és karakterszámlálót, valamint a százalékos szóegyezést. |
 | [compare.css](MeetingNotes_HTML5/css/compare.css) | Új stíluslap az eltérések jelöléséhez és az oszlopok képernyőmérethez igazításához. |
-| [Bemutato](Bemutato/) és [W04_INDITAS.bat](W04_INDITAS.bat) | A helyi tesztkörnyezet elindítása, a mintaadatok betöltése és az önálló HTML-bemutató előállítása. |
+| [W04_INDITAS.bat](W04_INDITAS.bat) és [helyi_inditas.py](Bemutato/helyi_inditas.py) | A helyi tesztkörnyezet elindítása és a [mintaadatok](Bemutato/mintak.json) betöltése. |
+| [W04_bemutato.html](W04_bemutato.html) | A webkliensből az [osszeallit.py](Bemutato/osszeallit.py) segítségével előállított önálló bemutató, amely a számlálókat és a szóegyezést is megjeleníti. |
 
 ## Tesztelés és eredmények
 
@@ -108,6 +125,17 @@ Az összehasonlítást 2026. december 12-én a helyben futó alkalmazásban tesz
 | 4. Hiányzó összesítő | A *Téli vacsora – helyszínbejárás* és a végleges menü kiválasztása után az **Összesítő** nézetre váltottam. | Az A oszlopban megjelent a hiányzó összesítőre vonatkozó üzenet. A B oszlop olvasható maradt. |
 | 5. Folyamatban lévő feldolgozás | A végleges menü mellé az *Év végi rendezvény – beosztás* című mintát választottam, majd mindkét nézetet ellenőriztem. | A felület mindkét nézetben jelezte, hogy a feldolgozás még tart. A másik megbeszélés szövege látható maradt. |
 | 6. Fiókváltás | Kijelentkeztem, majd a `masik@example.test` fiókkal újra megnyitottam az összehasonlítást. | Az előző fiók szövegei eltűntek. A felület egy elérhető megbeszélést jelzett, és letiltotta a két választót. |
+
+### A számlálók ellenőrzése
+
+A két mintapárt az **Átirat** és az **Összesítő** nézetben is ellenőriztem. Az első párban a létszám, a kezdés, a köret és a desszert változott. A második párnál két különböző időpontú megbeszéléshez azonos tartalom tartozott.
+
+| A és B megbeszélés | Nézet | A oszlop | B oszlop | Eltérések | Szóegyezés |
+| --- | --- | --- | --- | ---: | ---: |
+| Első egyeztetés és végleges menü | Átirat | 38 szó, 290 karakter | 38 szó, 288 karakter | 4 | 87% |
+| Első egyeztetés és végleges menü | Összesítő | 14 szó, 99 karakter | 14 szó, 97 karakter | 4 | 64% |
+| Végleges menü és visszaigazolás | Átirat | 38 szó, 288 karakter | 38 szó, 288 karakter | 0 | 100% |
+| Végleges menü és visszaigazolás | Összesítő | 14 szó, 97 karakter | 14 szó, 97 karakter | 0 | 100% |
 
 ## Felhasznált fejlesztési eszközök
 

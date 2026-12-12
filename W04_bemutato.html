@@ -601,6 +601,9 @@ MeetingNotes <small>Offline bemutató</small></div>
     const message = get('[data-message]'), legend = get('[data-legend]');
     const jump = get('[data-jump]'), highlight = get('[data-highlight]');
     const meetings = new Map();
+    // Százalékos hasonlóság megjelenítése
+    const similarity = document.createElement('span');
+    jump.after(similarity);
     let kind = 'transcript', request, timer, count = 0, current = -1;
 
     function startRequest() {
@@ -623,6 +626,7 @@ MeetingNotes <small>Offline bemutató</small></div>
       columns.classList.remove('has-pair');
       highlight.disabled = true;
       message.textContent = '';
+      similarity.textContent = '';
       message.className = '';
       for (const el of all('article h2, article p, .cmp-body')) el.replaceChildren();
     }
@@ -720,8 +724,31 @@ MeetingNotes <small>Offline bemutató</small></div>
           return;
         }
         const tokens = pair.map(result => tokenize(result.text));
+        // Szavak és karakterek számának meghatározása
+        tokens.forEach((parts, side) => {
+          const words = parts.filter(t => /^[\p{L}\p{N}]/u.test(t.value)).length;
+          const text = pair[side].text.replace(/\r\n/g, '\n').normalize('NFC');
+          const chars = Array.from(text).length;
+          const info = bodies[side].closest('article').querySelector('p');
+
+          info.textContent += ` · ${words} szó · ${chars} karakter`;
+        });
         const edits = changes(tokens[0], tokens[1]);
         count = edits.length;
+        // Az egyező szavak és számok aránya a két szövegben.
+        const wordCount = parts => parts.filter(t => /^[\p{L}\p{N}]/u.test(t.value)).length;
+        const total = wordCount(tokens[0]) + wordCount(tokens[1]);
+        let changed = 0;
+
+        for (const [[a1, a2], [b1, b2]] of edits) {
+          changed += wordCount(tokens[0].slice(a1, a2));
+          changed += wordCount(tokens[1].slice(b1, b2));
+        }
+
+        if (total > 0) {
+          const percent = Math.round(100 * (total - changed) / total);
+          similarity.textContent = `Szóegyezés: ${percent}%`;
+        }
         pair.forEach((result, side) => draw(bodies[side], result.text, tokens[side], edits, side));
         columns.classList.add('has-pair');
         highlight.disabled = false;
