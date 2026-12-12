@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>MeetingNotes · Összehasonlítás – bemutató</title>
+  <style>:root{--ink:#18332a;--ink-soft:#53685c;--green-950:#073a22;--green-900:#0a4d2d;--green-800:#106237;--green-700:#178043;--green-600:#209848;--green-500:#33a64f;--green-100:#e8f6e8;--green-50:#f2faf0;--surface:#fff;--bg:#f6f8f5;--line:#e2ebe2;--shadow:0 12px 40px rgba(14,49,26,.055);--radius:19px;font-family:"Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.54}a{color:var(--green-800)}[hidden]{display:none!important}svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}.icon-sprite{position:absolute;width:0;height:0;visibility:hidden}.app-frame{display:flex;min-height:100vh}.sidebar{position:sticky;top:0;flex:0 0 252px;width:252px;height:100vh;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line);padding:30px 17px 18px;z-index:20}.brand{display:flex;gap:12px;align-items:center;padding:0 10px 33px}.brand img{filter:drop-shadow(0 5px 7px #0b673222)}.brand b{display:block;letter-spacing:-.7px;color:var(--green-900);font-size:21px}.brand small{display:block;font-size:11px;color:var(--ink-soft);margin-top:2px}.sidebar-label{font-size:10px;color:#91a39a;font-weight:800;letter-spacing:2px;margin:0 13px 12px}.nav-list{display:grid;gap:6px}.nav-link{width:100%;border:0;background:transparent;color:#62766a;display:flex;align-items:center;gap:12px;font-weight:650;text-align:left;padding:13px 14px;border-radius:12px;transition:background .2s,color .2s}.nav-link svg{width:19px;height:19px}.nav-link:hover{background:#f3f9f0;color:var(--green-800)}.nav-link.is-active{background:#e8f6e7;color:#0c7136;box-shadow:inset 3px 0 0 #29994e}.sidebar-bottom{margin-top:auto}.privacy-note{display:flex;align-items:flex-start;gap:8px;background:var(--green-50);border:1px solid #e2f0df;border-radius:13px;padding:13px;color:#668272;font-size:11px;line-height:1.55}.privacy-note svg{width:17px;height:17px;color:#227841}.user-info{display:flex;gap:9px;align-items:center;margin:21px 3px 0}.avatar{height:37px;width:37px;border-radius:11px;display:grid;place-items:center;color:#fff;background:#14783d;font-weight:800}.user-text{display:block;min-width:0;flex:1}.user-text b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.user-text small{display:block;color:#83998a;font-size:10px;overflow:hidden;text-overflow:ellipsis}.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border:1px solid transparent;border-radius:10px;background:transparent;color:#7e9b85}.icon-btn:hover{background:#eef6ed;color:#14663b}.icon-btn svg{width:18px;height:18px}.main-shell{flex:1;min-width:0}.topbar{height:80px;background:rgba(255,255,255,.91);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;gap:15px}.topbar-left,.topbar-right{display:flex;align-items:center;gap:20px}.breadcrumb{font-size:13px;color:#97a59a}.breadcrumb span{padding:0 11px;color:#cbd5ca}.breadcrumb strong{color:#235137}.date-pill{font-size:12px;color:#78887c}.connection-pill{border:1px solid #d9ebdc;background:#f5faf5;color:#337748;padding:9px 12px;border-radius:50px;font-size:12px;font-weight:650;display:flex;align-items:center;gap:8px}.connection-pill:hover{background:#e7f6e8}.status-dot{height:8px;width:8px;border-radius:50%;background:#eda83a;box-shadow:0 0 0 3px #fce6bb}.status-dot.is-good{background:#2aa656;box-shadow:0 0 0 3px #d9f4de}.status-dot.is-bad{background:#d76657;box-shadow:0 0 0 3px #fae4dd}.content{max-width:1440px;padding:32px 42px 65px;margin:0 auto}.view{display:none}.view.is-visible{display:block;animation:rise .22s ease-out}@keyframes rise{from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}h1,h2,h3,p{margin-top:0}h1{letter-spacing:-1.5px}h2{font-size:20px;letter-spacing:-.55px;margin:0}h3{font-size:16px;letter-spacing:-.25px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#1e9a4b;display:flex;align-items:center;gap:8px}.eyebrow svg{width:15px;height:15px}.eyebrow.light{color:#b1f3b9}.hero{position:relative;min-height:320px;display:flex;align-items:stretch;border-radius:25px;background:linear-gradient(120deg,#0a4328 5%,#11693a 60%,#359d4b 100%);color:#fff;box-shadow:0 22px 55px #0c542622;overflow:hidden}.hero-pattern{position:absolute;inset:0;background:radial-gradient(circle at 86% 12%,#ffffff17 0 2px,transparent 3px),repeating-linear-gradient(115deg,transparent 0 39px,#ffffff07 40px 41px);opacity:.9}.hero-body{position:relative;z-index:1;padding:38px 40px;max-width:690px}.hero h1{font-size:clamp(32px,3.3vw,48px);line-height:1.1;margin:16px 0 15px;letter-spacing:-1.8px;font-weight:800}.hero h1 em{font-style:normal;color:#c6f5b6}.hero p{font-size:14px;line-height:1.75;color:#d8efe0;max-width:550px;margin-bottom:21px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-decoration{position:absolute;inset:0 0 0 auto;width:43%;pointer-events:none}.hero-orb{position:absolute;right:12%;top:19%;width:230px;height:230px;border:1px solid #c1ffbe44;background:radial-gradient(circle,#ffffff2c,#ffffff05 65%);border-radius:50%;box-shadow:0 0 0 22px #fff1,0 0 0 54px #fff1;display:grid;place-items:center}.hero-orb svg{width:110px;height:110px;stroke:#bdffc5;stroke-width:1.25}.hero-float{position:absolute;background:#fff;color:#1a6238;border-radius:11px;padding:12px 15px;font-size:12px;font-weight:750;box-shadow:0 16px 33px #053c2444;display:flex;gap:8px;align-items:center}.hero-float svg{color:#1c9e4c;width:17px;height:17px}.float-1{right:48%;top:17%}.float-2{right:6%;bottom:17%}.btn{border:1px solid transparent;border-radius:11px;padding:12px 17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;min-height:43px;transition:transform .15s,box-shadow .15s,background .15s;text-align:center}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn svg{width:17px;height:17px}.btn-primary{background:linear-gradient(120deg,#219c48,#096638);box-shadow:0 8px 17px #0c703523;color:#fff}.btn-primary:hover:not(:disabled){box-shadow:0 12px 23px #0b71302e}.btn-white{background:#fff;color:#167b3e}.btn-outline-light{background:#ffffff14;color:#fff;border:1px solid #ffffff69}.btn-soft{background:#e6f6e6;color:#116735;border-color:#d0ebd5}.btn-subtle{background:#fff;color:#446452;border-color:#e1eee1}.btn-subtle:hover:not(:disabled){background:#eef9ef}.btn-danger{background:#fff1ef;color:#b2342a;border-color:#f2d2ce}.btn-full{width:100%;margin-top:6px}.link-btn{border:0;background:transparent;color:#168041;font-weight:750;font-size:12px;display:inline-flex;align-items:center;gap:8px}.link-btn svg{width:17px}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:23px 0 31px}.stat-card{background:#fff;border:1px solid #e7eee5;border-radius:17px;min-height:116px;display:flex;align-items:flex-start;gap:15px;padding:20px;box-shadow:var(--shadow)}.stat-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px}.stat-icon svg{width:22px;height:22px}.soft-green{background:#e2f5e2;color:#1a9a4d}.soft-gold{background:#fff4df;color:#c38c2b}.soft-mint{background:#e3f5ec;color:#1b9870}.soft-blue{background:#e7f1ff;color:#547fbb}.stat-card div:nth-child(2){min-width:0}.stat-card span{font-size:11px;color:#7c9383;display:block;font-weight:650;margin:0 0 5px}.stat-card b{font-size:27px;font-weight:800;letter-spacing:-1px;display:block}.stat-card small{font-size:10px;color:#9caaa0;display:block;margin-top:3px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 14px}.section-head.inset{margin-bottom:22px}.section-head p{font-size:12px;color:#89998b;margin:5px 0 0}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.padded{padding:25px}.job-list{min-height:105px;overflow:hidden}.job-row{display:flex;align-items:center;gap:13px;padding:15px 21px;border-bottom:1px solid #edf1eb}.job-row:last-child{border-bottom:none}.job-row:hover{background:#fbfefa}.job-thumb{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e9f7e8;color:#168c40}.job-details{flex:1;min-width:0}.job-details b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job-details small{display:block;color:#90a092;font-size:11px;margin-top:3px}.mini-status{font-size:11px;font-weight:750;padding:6px 9px;border-radius:7px;background:#f1f7ef;color:#28764c}.mini-status.running,.mini-status.queued{background:#fff3df;color:#9d751b}.mini-status.failed,.mini-status.canceled{background:#fff0ee;color:#b7483e}.mini-status.completed{background:#e7f8e8;color:#157740}.empty{min-height:120px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9baba0;gap:8px;padding:25px}.empty svg{width:30px;height:30px;color:#84b792}.empty b{color:#607d67;font-size:13px}.empty span{font-size:12px}.empty.compact{min-height:75px;padding:19px;font-size:12px}.page-heading{margin:10px 0 25px}.page-heading h1{font-size:35px;margin:8px 0 8px;color:#173e2a}.page-heading p{margin:0;color:#7f9383;font-size:13px;line-height:1.6}.page-heading.with-action{display:flex;justify-content:space-between;gap:16px;align-items:center}.two-column{display:grid;grid-template-columns:1.06fr 1fr;gap:19px}.new-grid>.panel{min-height:500px}.segmented{display:flex;padding:5px;border-radius:12px;background:#f1f5ef;gap:5px;margin-bottom:19px}.segmented button{flex:1;display:flex;gap:9px;align-items:center;justify-content:center;border:0;border-radius:9px;padding:11px 8px;color:#819889;font-size:12px;font-weight:750;background:transparent}.segmented button svg{width:16px;height:16px}.segmented button.selected{color:#176f37;background:#fff;box-shadow:0 3px 9px #2c532411}.source-panel{min-height:266px}.dropzone{border:2px dashed #cfe2cf;background:linear-gradient(180deg,#fcfffa,#f4faf2);border-radius:16px;padding:36px 20px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}.dropzone:hover,.dropzone.dragover,.dropzone:focus-visible{border-color:#239446;background:#eff9ef;outline:none}.drop-symbol{width:62px;height:62px;border-radius:17px;background:#e1f6e0;display:grid;place-items:center;color:#238449;margin-bottom:5px}.drop-symbol svg{width:30px;height:30px}.dropzone b{font-size:15px}.dropzone span{color:#708877;font-size:13px}.dropzone small{color:#9cad9e;font-size:10px;margin-top:7px;max-width:320px;line-height:1.5}.chosen-file{display:flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid #d9ebd6;background:#f1faf0;border-radius:12px;margin-top:13px;color:#27723d}.chosen-file div{flex:1;min-width:0}.chosen-file b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.chosen-file span{color:#7b9584;font-size:11px}.audio-preview{width:100%;margin-top:12px;height:45px}.record-studio{border:1px solid #d8e8d7;border-radius:16px;padding:19px;text-align:center;background:#f9fdf7}.record-indicator{display:flex;justify-content:center;align-items:center;gap:7px;color:#557a64;font-size:12px;font-weight:650}.rec-dot{width:9px;height:9px;border-radius:50%;background:#cddacb}.record-studio.is-recording .rec-dot{background:#ea4335;animation:blink 1s infinite}@keyframes blink{50%{opacity:.25}}.record-studio canvas{width:100%;height:104px;margin:10px 0 0}.record-timer{font-size:26px;font-weight:750;color:#265e3c;letter-spacing:2px;font-variant-numeric:tabular-nums}.record-actions{display:flex;justify-content:center;gap:10px;margin:15px 0}.record-studio small{font-size:11px;color:#a0afa4}form{margin:0}.field{font-size:12px;color:#597162;font-weight:700;display:flex;flex-direction:column;gap:7px;margin:0 0 17px}.field input,.field textarea,.field select{width:100%;border:1px solid #dbe5db;border-radius:10px;background:#fcfefd;color:#234632;padding:12px 13px;outline:0;transition:border-color .2s,box-shadow .2s}.field input:focus,.field textarea:focus,.field select:focus{border-color:#22964e;box-shadow:0 0 0 3px #26aa4d1c}.field input::placeholder,.field textarea::placeholder{color:#a9b7ac;font-weight:400}.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 0;border-top:1px solid #edf1eb}.toggle-row b{font-size:12px;display:block}.toggle-row small{font-size:11px;color:#91a397;display:block;margin-top:5px;line-height:1.55}.switch{position:relative;display:block;flex:0 0 43px;height:24px}.switch input{position:absolute;opacity:0}.switch span{position:absolute;inset:0;background:#c7d5ca;border-radius:30px;transition:background .2s}.switch span:before{content:"";position:absolute;background:#fff;width:18px;height:18px;top:3px;left:3px;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px #0002}.switch input:checked+span{background:#21a34b}.switch input:checked+span:before{transform:translateX(19px)}.hint{background:#f1f9ef;color:#6c896f;border-radius:11px;padding:12px;display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.6;margin-top:20px}.hint svg{width:17px;height:17px;color:#299852}.upload-progress{font-size:11px;color:#688975;margin-top:13px}.progress-track{height:8px;background:#e5efe5;border-radius:50px;overflow:hidden;margin-top:9px}.progress-track>span{display:block;height:100%;background:linear-gradient(90deg,#2dad58,#86cc68);border-radius:50px;transition:width .45s}.progress-track.big{height:11px;margin:11px 0 10px}.lookup-panel{display:flex;align-items:flex-end;gap:12px;padding:15px;margin-bottom:16px}.field-inline{flex:1;margin:0}.job-detail{margin-top:20px}.detail-header{display:flex;align-items:center;justify-content:space-between;gap:15px}.detail-header h2{margin-top:7px}.detail-actions{display:flex;gap:9px}.processing-banner{background:linear-gradient(120deg,#f2faf0,#f8fcf5);border:1px solid #deecdb;border-radius:15px;margin-top:23px;padding:18px 20px}.processing-top{display:flex;justify-content:space-between;align-items:center}.status-badge{background:#e2f2e5;color:#197b3b;border-radius:8px;padding:7px 11px;font-size:11px;font-weight:800}.status-badge.queued,.status-badge.running{background:#fff0d7;color:#927129}.status-badge.failed{background:#fff0eb;color:#a53f36}.big-percent{font-size:28px;font-weight:800;color:#146b35;font-variant-numeric:tabular-nums}.processing-banner p{font-size:12px;color:#456b4f;margin:6px 0}.progress-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.progress-meta span{background:#fff;color:#728a76;border:1px solid #e0ebdc;border-radius:7px;padding:5px 8px;font-size:11px}.pipeline{display:flex;gap:7px;flex-wrap:wrap;padding:18px 0 11px}.pipeline span{border:1px solid #e6eee5;border-radius:9px;padding:8px 10px;background:#fafcfa;color:#95a497;font-size:11px;font-weight:650}.pipeline span.done{border-color:#cce9cb;background:#e9f8e8;color:#268048}.pipeline span.current{border-color:#9acf9f;background:#dbf6df;color:#14753e}.content-tabs{display:flex;gap:18px;border-bottom:1px solid #e6eee5;overflow-x:auto}.content-tabs button{background:transparent;border:0;border-bottom:3px solid transparent;color:#92a092;font-size:12px;font-weight:750;padding:14px 8px;white-space:nowrap}.content-tabs button.selected{border-color:#229548;color:#196e3d}.result-pane{padding-top:20px}.result-toolbar{display:flex;align-items:center;gap:9px;justify-content:flex-end;margin-bottom:13px;flex-wrap:wrap}.result-toolbar p{font-size:12px;color:#8ba08d;margin-right:auto;margin-bottom:0}.search-input{display:flex;align-items:center;gap:7px;padding:0 10px;border:1px solid #e0ece0;border-radius:10px;flex:1;max-width:330px;color:#94ab95}.search-input input{border:0;outline:0;flex:1;min-width:0;padding:11px 0;font-size:12px;color:#284c31}.search-input svg{width:16px;height:16px}.transcript-content,.summary-content{background:#fcfefa;border:1px solid #eaf0e9;border-radius:12px;padding:20px;min-height:150px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;color:#36583c;font-size:13px}.transcript-content mark{background:#fff1a9;border-radius:2px}.summary-content{white-space:pre-wrap}.segment-row{display:grid;grid-template-columns:100px 145px minmax(0,1fr);gap:12px;border-bottom:1px solid #eaf1e8;padding:12px 2px;align-items:start;font-size:12px;line-height:1.7}.segment-row:last-child{border:0}.segment-time{font-family:Consolas,monospace;color:#9aab9c;font-size:11px}.speaker-chip{color:#186b3a;background:#e8f6e8;border-radius:7px;padding:5px 7px;font-weight:750;font-size:10px;display:inline-flex;max-width:100%;overflow:hidden;text-overflow:ellipsis}.segment-text{color:#46634d}.matching-head{display:flex;gap:18px;align-items:center;justify-content:space-between}.matching-head p{font-size:12px;color:#899b8e;line-height:1.65;margin-top:5px}.matching-item{display:grid;grid-template-columns:minmax(95px,1fr) minmax(180px,2fr);gap:12px;align-items:center;border-bottom:1px solid #e8f0e7;padding:15px 0}.matching-item b{font-size:12px}.matching-item small{font-size:10px;color:#91a399;display:block;margin-top:4px}.matching-item select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #d9e7db;color:#315842;background:#fff}.matching-item .match-confidence{color:#398b4c;font-size:10px;margin-top:4px}.matching-list{margin-bottom:16px}.people-grid{grid-template-columns:minmax(290px,.85fr) minmax(360px,1.15fr);align-items:start}.person-list{max-height:425px;overflow:auto}.person-row{display:flex;align-items:center;gap:11px;border-bottom:1px solid #ecf2eb;padding:12px 0}.person-row:last-child{border:0}.person-avatar{height:38px;width:38px;border-radius:10px;background:#e2f4e4;color:#1c7d42;display:grid;place-items:center;font-weight:800}.person-row-details{flex:1;min-width:0}.person-row-details b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.person-row-details small{display:block;color:#92a094;font-size:10px;margin-top:4px}.person-row .btn{padding:8px 10px;min-height:34px}.person-row .mini-status{white-space:nowrap}.sample-manager{margin-top:19px}.sample-grid{grid-template-columns:1fr 1fr}.sample-progress-top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #e8f1e7;padding:0 0 17px;margin-bottom:19px}.sample-progress-top b{display:block;font-size:12px}.sample-progress-top small{font-size:11px;color:#859a89;margin-top:5px;display:block}.small-progress{height:7px;min-width:125px;background:#e4efe4;border-radius:10px;overflow:hidden}.small-progress span{display:block;height:100%;background:#209f4b;border-radius:10px}.sample-grid h3{margin-bottom:17px}.sample-grid>div:nth-child(2){padding-left:10px;border-left:1px solid #eff1ef}.record-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 14px}.record-inline .btn{padding:10px 12px;min-height:36px;font-size:11px}.mono{font:12px Consolas,monospace;color:#718975}.sample-grid textarea{resize:vertical}.checkline{display:flex;gap:10px;font-size:11px;color:#6e8573;align-items:flex-start;margin:9px 0 17px;line-height:1.55}.checkline input{accent-color:#208947;margin-top:2px}.sample-item{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eaf0e9;padding:12px 0}.sample-item>div{flex:1;min-width:0}.sample-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sample-item small{color:#96a69a;font-size:10px;display:block;margin-top:3px}.sample-item button{font-size:11px;padding:7px 8px;min-height:32px}.enroll-feedback{background:#e9f5e9;color:#357d43;padding:12px;border-radius:10px;margin-top:14px;font-size:12px}.system-grid{margin-bottom:20px}.status-table>div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #edf2ec;font-size:12px}.status-table>div:last-child{border:0}.status-table span{color:#899a8c}.status-table b{text-align:right;color:#3c6143}.status-table b.offline{color:#c45141}.queue-details{color:#52755c;font-size:13px;line-height:2}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info-grid>div{border:1px solid #e4efe3;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px}.info-grid svg{color:#27864a;width:22px;height:22px}.info-grid b{font-size:12px}.info-grid span{color:#82988a;font-size:11px;line-height:1.65}.login-backdrop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#062b1fdc,#104b35ca);backdrop-filter:blur(9px)}.login-card{width:min(470px,100%);background:#fff;border-radius:24px;padding:35px;box-shadow:0 30px 100px #051e1699;display:flex;flex-direction:column;gap:10px}.login-card img{margin-bottom:12px}.login-card h1{font-size:30px;line-height:1.17;margin:3px 0 6px;color:#153e28}.login-card p{font-size:12px;color:#76907d;line-height:1.8}.login-card form{margin-top:5px}.login-card .field{margin-bottom:15px}.login-help{background:#eff8ef;padding:12px;border-radius:11px;color:#668571;font-size:11px;line-height:1.7}.login-help code{background:#dfeedd;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}.login-error{color:#b83427!important;margin:0!important}.toast-container{position:fixed;bottom:23px;right:24px;z-index:70;display:grid;gap:9px;max-width:min(410px,90vw)}.toast{padding:14px 18px;border-radius:12px;color:#fff;background:#165b35;box-shadow:0 12px 34px #0003;font-size:12px;line-height:1.6;animation:rise .25s ease}.toast.error{background:#a34238}.toast.warning{background:#946625}.mobile-menu{display:none}
+@media(max-width:1250px){.hero-decoration{width:36%;opacity:.6}.hero-body{max-width:630px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding-left:28px;padding-right:28px}.topbar{padding:0 28px}}
+@media(max-width:920px){.sidebar{width:72px;flex-basis:72px;padding:24px 9px}.brand{padding:0 4px 30px}.brand div,.sidebar-label,.nav-link span,.privacy-note,.user-text,.sidebar .icon-btn{display:none}.nav-link{justify-content:center;padding:14px 4px}.user-info{justify-content:center}.nav-link svg{width:22px;height:22px}.hero-decoration{width:35%;opacity:.3}.two-column,.people-grid,.sample-grid{grid-template-columns:1fr}.sample-grid>div:nth-child(2){padding:16px 0 0;border-left:none;border-top:1px solid #edf2eb}.hero-body{max-width:100%}.new-grid>.panel{min-height:auto}.content{padding-top:27px}}
+@media(max-width:640px){.sidebar{position:fixed;transform:translateX(-100%);width:258px;transition:transform .25s;box-shadow:15px 0 40px #0001}.sidebar.is-open{transform:translateX(0)}.sidebar .brand div,.sidebar .nav-link span,.sidebar-label,.sidebar .privacy-note,.sidebar .user-text,.sidebar .icon-btn{display:initial}.sidebar .brand{display:flex;padding-bottom:32px}.sidebar .nav-link{justify-content:flex-start;padding:13px}.sidebar .privacy-note{display:flex}.sidebar .user-info{justify-content:flex-start}.main-shell{width:100%}.topbar{height:68px;padding:0 17px}.mobile-menu{display:inline-flex}.date-pill{display:none}.breadcrumb{font-size:12px}.topbar-right{gap:0}.connection-pill{padding:8px;font-size:10px}.content{padding:20px 13px 50px}.hero{min-height:330px;border-radius:18px}.hero-body{padding:28px 25px}.hero h1{font-size:31px}.hero p{font-size:12px}.hero-decoration{display:none}.hero-actions{gap:8px}.hero-actions .btn{width:100%}.stats-grid{gap:9px;margin:15px 0 25px}.stat-card{padding:13px;min-height:110px;gap:9px}.stat-icon{width:34px;height:34px;flex:none}.stat-card span{font-size:10px}.stat-card b{font-size:22px}.stat-card small{font-size:9px}.section-head{align-items:flex-start}.section-head p{line-height:1.5}.section-head .link-btn{white-space:nowrap}.page-heading h1{font-size:28px}.page-heading.with-action{align-items:flex-start;flex-direction:column}.padded{padding:17px}.dropzone{min-height:230px}.lookup-panel{align-items:stretch;flex-direction:column}.detail-header{flex-direction:column;align-items:start}.detail-actions{width:100%}.segment-row{grid-template-columns:79px 92px minmax(0,1fr);gap:7px;font-size:11px}.speaker-chip{font-size:9px}.record-actions{flex-wrap:wrap}.matching-item{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.login-card{padding:25px 20px}.login-card h1{font-size:25px}.status-table>div{gap:7px}.user-info .user-text{display:block}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.inline-check{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:650;color:#587660;margin-right:auto;white-space:nowrap}.inline-check input{accent-color:#238b4a}.result-toolbar .inline-check+.search-input{max-width:270px;flex:1}@media(max-width:640px){.result-toolbar .inline-check{width:100%}.result-toolbar .search-input{max-width:none}}
+
+/* Teljesen különálló, zöld MeetingNotes Identity belépés; nincs politikai arculat. */
+.login-backdrop{overflow:auto;align-items:center;background:linear-gradient(138deg,#062c1d 0%,#064c2c 60%,#0f7b3e 100%)}
+.auth-layout{width:min(990px,100%);display:grid;grid-template-columns:1.02fr 1fr;border-radius:27px;overflow:hidden;box-shadow:0 30px 100px #041e1599;min-height:575px;background:#fff}
+.auth-showcase{position:relative;overflow:hidden;background:linear-gradient(135deg,#064124,#0b6737 65%,#239951);color:#fff;padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+.auth-showcase>img{filter:drop-shadow(0 8px 19px #032f1766);margin-bottom:34px}
+.auth-eyebrow{font-weight:800;font-size:10px;letter-spacing:2px;color:#b9fac6}
+.auth-showcase h2{font-weight:800;font-size:clamp(32px,3.4vw,45px);letter-spacing:-1.6px;line-height:1.14;margin:17px 0 16px;position:relative;z-index:2}
+.auth-showcase h2 em{font-style:normal;color:#d0ffc4}
+.auth-showcase p{font-size:13px;line-height:1.9;color:#d3efdf;max-width:340px;position:relative;z-index:2}
+.auth-highlights{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative;z-index:2}
+.auth-highlights span{background:#ffffff20;padding:8px 10px;border-radius:22px;font-size:10px;border:1px solid #ffffff32}
+.auth-orbit{position:absolute;width:300px;height:300px;right:-115px;bottom:-96px;border-radius:50%;border:1px solid #ffffff45;box-shadow:0 0 0 32px #ffffff13,0 0 0 70px #ffffff0b}
+.auth-form-card{min-width:0;padding:35px 41px 29px;max-height:calc(100vh - 36px);overflow:auto}
+.auth-header{display:flex;align-items:center;gap:11px;margin-bottom:25px}
+.auth-header b{display:block;font-size:20px;color:#11552e;letter-spacing:-.6px}.auth-header small{display:block;color:#96ac9c;font-size:10px;margin-top:2px}
+.auth-switch{display:flex;padding:4px;border-radius:12px;background:#f0f6ee;margin-bottom:25px;gap:3px}
+.auth-switch button{border:0;border-radius:9px;background:transparent;color:#70937d;padding:10px 13px;flex:1;font-weight:700;font-size:12px}
+.auth-switch button.active{background:#fff;color:#11733c;box-shadow:0 2px 10px #083a2015}
+.auth-form-card h1{color:#143c28;font-size:29px;line-height:1.2;margin:0 0 7px;letter-spacing:-1.1px}
+.auth-intro{color:#849a89;font-size:12px;line-height:1.7;margin:0 0 21px}
+.auth-fields{display:grid;gap:12px}.auth-fields .field{margin:0}.auth-fields .field input{width:100%}
+.auth-fields .btn-full{margin-top:6px}
+.auth-text-button{border:0;background:none;color:#137d42;font-size:12px;font-weight:750;padding:5px 0;text-align:left;justify-self:start}
+.auth-text-button:hover{text-decoration:underline}
+.auth-note{font-size:11px;line-height:1.75;background:#f1f9f1;border:1px solid #e1f0e0;border-radius:12px;padding:13px;color:#648570;margin:0}
+.auth-success{padding:11px 13px;border-radius:10px;background:#e7f7e8;color:#18653c;font-size:12px;line-height:1.6;margin:13px 0 0}
+.auth-footer{border-top:1px solid #ebf1e9;padding-top:15px;margin-top:21px;color:#9aab9e;font-size:10px;line-height:1.65}
+.auth-form-card .login-error{padding:12px 13px;border-radius:10px;background:#fff1ed;font-size:12px;margin-top:14px!important}
+@media(max-width:800px){.auth-layout{max-width:490px;grid-template-columns:1fr}.auth-showcase{display:none}.auth-form-card{max-height:calc(100vh - 32px);padding:26px}}
+@media(max-width:430px){.auth-form-card{padding:21px}.auth-form-card h1{font-size:25px}}
+
+/* A sikertelen Qwen-feladat újraindítása helyett a mentett részek folytatása. */
+.resume-panel { display:flex; align-items:center; gap:18px; margin:18px 0 14px; padding:18px 20px; border:1px solid #a2d9a3; background:linear-gradient(120deg,#eefbe9,#f7fdf3); border-radius:18px; color:#174d21; }
+.resume-panel[hidden] { display:none!important; }
+.resume-symbol { width:42px; height:42px; display:grid; place-items:center; background:#d5f1d1; border-radius:14px; flex:none; }
+.resume-symbol svg { width:23px; height:23px; }
+.resume-copy { flex:1; min-width:0; }
+.resume-copy strong { font-weight:800; }
+.resume-copy p { font-size:0.88rem; margin:5px 0 0; line-height:1.4; }
+.resume-panel .btn { white-space:nowrap; }
+@media (max-width:720px) { .resume-panel { flex-direction:column; text-align:center; align-items:stretch; } .resume-symbol { margin:auto; } .resume-panel .btn { width:100%; } }
+
+/* Qwen 4B/8B Markdown összesítők biztonságos, helyi megjelenítése. */
+.summary-content:has(h1,h2,h3,table){white-space:normal;line-height:1.65}
+.summary-content h1{font-size:21px;margin:0 0 14px;letter-spacing:-.3px}
+.summary-content h2{font-size:16px;margin:25px 0 10px;padding-bottom:6px;border-bottom:1px solid #dcebdc}
+.summary-content h3{font-size:14px;margin:18px 0 8px}
+.summary-content ul{padding-left:24px;margin:8px 0 15px}
+.summary-content li{margin:4px 0}
+.summary-content p{margin:8px 0 12px}
+.summary-content table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:10px 0 20px}
+.summary-content th,.summary-content td{padding:9px 12px;border:1px solid #deeadf;vertical-align:top;white-space:normal;min-width:105px}
+.summary-content th{background:#e7f4e6;color:#195b36;text-align:left}
+.summary-content tr:nth-child(even){background:#f5faf5}
+.summary-content code{background:#eef4ed;padding:2px 4px;border-radius:3px}
+
+/* Hangellenőrzés a beszélők mellett: asztali és mobil nézetben is teljes szélességű. */
+.segment-row{grid-template-columns:90px minmax(100px,170px) minmax(180px,1fr);gap:11px;align-items:start}
+.segment-speaker-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.segment-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.clip-play{border:1px solid #b5dcbf;background:#eef9ee;border-radius:9px;color:#116b3b;cursor:pointer;padding:5px 9px;font-weight:700;font-size:11px;white-space:nowrap}
+.clip-play:disabled{opacity:.5;cursor:not-allowed}
+.segment-person{min-width:120px;max-width:230px;padding:6px;border:1px solid #b8d2bf;border-radius:8px;font-size:11px;background:#fff;color:#125332}
+.consent-row{white-space:normal;margin:12px 0!important;line-height:1.45}
+.enrollment-info{color:#447c55;font-size:12px;margin:7px 0}
+.summary-content .summary-task{list-style:none;margin-left:-20px;padding:3px 0 3px 5px}
+@media(max-width:640px){.segment-row{display:flex;flex-direction:column;gap:7px;padding:12px 0}.segment-actions{width:100%}.segment-person{flex:1;max-width:none}.result-toolbar{flex-wrap:wrap}}
+
+/* v1.7.4-rc2: explicit tenant recovery, no false empty-person state */
+.tenant-recovery-panel{border:1px solid #e4c599;background:#fffaf0;padding:18px 21px;border-radius:14px;margin:0 0 20px;color:#603a11;line-height:1.65}.tenant-recovery-panel h2{font-size:16px;margin:0 0 8px}.tenant-recovery-panel p{font-size:12px;margin:0 0 15px}.tenant-recovery-panel[hidden]{display:none!important}.release-stamp{font-size:10px;opacity:.7;text-align:right;padding:2px 0 12px}.segment-actions{min-width:0}.segment-person{min-width:120px}.summary-content h1,.summary-content h2{white-space:normal}
+
+.tenant-recovery-dialog{border:0;border-radius:16px;padding:25px;width:min(500px,95vw);color:#2a4631;box-shadow:0 15px 45px #0004}.tenant-recovery-dialog::backdrop{background:#112a1ec9}.tenant-recovery-dialog h2{font-size:20px;margin-bottom:10px}.tenant-recovery-dialog p{font-size:12px;line-height:1.7;margin-bottom:18px}.recovery-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+
+
+/* RC2 UI1 – beszélőszakasz: szöveg alatti, egy soros műveletek. */
+.segment-row {
+  display:grid;
+  grid-template-columns:minmax(105px,145px) minmax(0,1fr);
+  gap:14px;
+  align-items:start;
+  padding:16px 2px;
+}
+.segment-meta {display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.segment-main {min-width:0;display:flex;flex-direction:column;gap:10px}
+.segment-text {display:block;min-width:0;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.segment-controls {display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.segment-controls .clip-play {display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px}
+.segment-controls .segment-person {flex:0 1 270px;min-width:170px;max-width:330px;min-height:34px;margin:0}
+.segment-controls .segment-save {background:#e6f4e7}
+@media(max-width:760px) {
+  .segment-row {grid-template-columns:minmax(0,1fr);gap:9px;padding:14px 0}
+  .segment-meta {flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  .segment-main {gap:10px}
+  .segment-controls {width:100%}
+  .segment-controls .segment-person {flex:1 1 145px;min-width:125px;max-width:none}
+}
+@media(max-width:360px) {
+  .segment-controls .segment-person {flex-basis:100%}
+}
+
+/* v1.7.4 single-key ui3 – megbeszélés törlése és helyi elrejtése */
+.job-row .btn-delete-job{min-height:37px;padding:8px 12px;white-space:nowrap;box-shadow:none}
+.job-row .btn-delete-job svg{width:16px;height:16px}
+.job-row .job-open{white-space:nowrap}
+.list-tools{display:flex;justify-content:flex-end;margin:8px 0 12px}
+.list-tools .btn{min-height:36px;padding:8px 12px;font-size:12px}
+@media(max-width:800px){.job-row{flex-wrap:wrap}.job-row .job-details{min-width:calc(100% - 65px)}.job-row .mini-status{margin-left:55px}.job-row .job-open{margin-left:auto}}
+@media(max-width:420px){.job-row .btn-delete-job{padding:8px 10px}.job-row .job-open{padding:8px 11px}.detail-actions{flex-wrap:wrap}}
+
+/* W04 – az alaprendszer színeit és betűkészletét használó összehasonlító nézet */
+.comparison {
+  --cmp-a: #913d1d;
+  --cmp-a-bg: #ffeadb;
+  --cmp-b: #05613d;
+  --cmp-b-bg: #d6f4df;
+}
+.comparison :is(button, select, input, [tabindex]):focus-visible {
+  outline: 3px solid #197749;
+  outline-offset: 3px;
+}
+.comparison .cmp-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.comparison .cmp-heading p {color: var(--ink-soft); font-size: 14px}
+.cmp-heading .btn {flex: none}
+.cmp-panel {overflow: hidden}
+.cmp-tools, .cmp-types, .cmp-types button, .cmp-jump, .cmp-legend, .cmp-legend span,
+.cmp-check, .cmp-selectors label, .cmp-status, .cmp-columns header {
+  display: flex;
+  align-items: center;
+}
+.cmp-tools {
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 26px 0;
+  flex-wrap: wrap;
+}
+.cmp-types {border-radius: 12px; background: #f0f4ef; padding: 4px; gap: 4px}
+.cmp-types button {
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: none;
+  background: transparent;
+  color: #53675a;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.cmp-types button:hover {color: var(--green-900); background: #e6ede6}
+.cmp-types button[aria-pressed="true"] {background: var(--green-900); color: white; box-shadow: 0 2px 6px #154c2b21}
+.cmp-types svg {width: 18px; height: 18px}
+.cmp-check {font-size: 13px; font-weight: 600; color: var(--ink-soft); gap: 8px; cursor: pointer}
+.cmp-check input {margin: 0; width: 16px; height: 16px; accent-color: var(--green-800)}
+.cmp-selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 20px 26px 24px;
+}
+.cmp-selectors label {
+  border-radius: 11px;
+  border: 1px solid #cdddcf;
+  background: #fff;
+  padding-left: 12px;
+  min-width: 0;
+  position: relative;
+}
+.cmp-key {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-weight: 750;
+  font-size: 14px;
+  background: var(--cmp-a-bg);
+  color: var(--cmp-a);
+}
+.cmp-selectors label:last-child .cmp-key, .cmp-columns article:last-child .cmp-key {
+  background: var(--cmp-b-bg);
+  color: var(--cmp-b);
+}
+.cmp-selectors select {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  padding: 14px 32px 14px 10px;
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  appearance: none;
+}
+.cmp-selectors label::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-bottom: 2px solid #5b7366;
+  border-right: 2px solid #5b7366;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.cmp-selectors label:focus-within {border-color: var(--green-700)}
+.cmp-selectors .cmp-swap {padding: 0; color: #20613c; height: 44px; width: 44px; border-radius: 50%}
+.cmp-swap svg {height: 20px; width: 20px}
+.cmp-status {
+  min-height: 60px;
+  border-block: 1px solid var(--line);
+  padding: 12px 26px;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f5f8f4;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green-900);
+}
+.cmp-status .cmp-warn {color: #874216}
+.cmp-jump {gap: 5px}
+.cmp-jump button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5e0d6;
+  background: white;
+  color: var(--green-900);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+.cmp-jump button:hover {border-color: var(--green-700)}
+.cmp-jump svg {width: 16px; height: 16px; transform: rotate(90deg)}
+.cmp-jump [data-prev] svg {transform: rotate(-90deg)}
+.cmp-legend {gap: 20px; margin-left: auto; font-size: 13px; font-weight: 550; color: var(--ink-soft)}
+.cmp-legend span {gap: 7px}
+.cmp-legend i {font-size: 15px; font-style: normal; font-weight: 750; padding: 0 5px; border-radius: 5px}
+.cmp-legend span:first-child i, .cmp-body del {color: var(--cmp-a); background-color: var(--cmp-a-bg)}
+.cmp-legend span:last-child i, .cmp-body ins {color: var(--cmp-b); background-color: var(--cmp-b-bg)}
+.cmp-columns {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))}
+.cmp-columns article {min-width: 0; padding: 26px 28px 30px}
+.cmp-columns article + article {border-left: 1px solid var(--line)}
+.cmp-columns header {gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line)}
+.cmp-columns header h2 {font-size: 18px; letter-spacing: -.3px; overflow-wrap: anywhere}
+.cmp-columns header p {margin: 5px 0 0; font-size: 13px; color: #597063}
+.cmp-columns header .cmp-key {width: 40px; height: 40px; font-size: 17px; border-radius: 12px}
+.cmp-body {
+  position: relative;
+  padding: 4px;
+  margin: 14px -4px -4px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #2b3d34;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  max-height: max(34vh, 260px);
+  scrollbar-color: #b7cdbf transparent;
+  scrollbar-width: thin;
+}
+.cmp-body :is(ins,del) {
+  font-weight: 650;
+  text-decoration: none;
+  border-radius: 4px;
+  padding-block: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.cmp-body del {border-bottom: 1px dashed #b05931}
+.cmp-body ins {border-bottom: 2px solid #3c9569}
+.cmp-body .cmp-active {outline: 2px solid currentColor; outline-offset: 2px}
+.cmp-body span.cmp-active {border-left: 1px solid var(--green-700)}
+.cmp-columns.show-common.has-pair .cmp-body {color: #105390; font-weight: 600}
+.cmp-body.cmp-issue {color: #82441e; background: #fff6ec; padding: 16px; border-radius: 10px; font-size: 14px}
+@media (max-width: 1100px) {
+  .cmp-tools, .cmp-selectors, .cmp-status {padding-inline: 18px}
+  .cmp-selectors {gap: 10px}
+  .cmp-columns article {padding: 20px 18px}
+}
+@media (max-width: 760px) {
+  .comparison .cmp-heading {align-items: start; flex-wrap: wrap; gap: 12px}
+  .cmp-selectors {grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 16px}
+  .cmp-selectors .cmp-swap {width: 36px; height: 36px; min-height: 36px; justify-self: center}
+  .cmp-swap svg {transform: rotate(90deg)}
+  .cmp-columns {grid-template-columns: minmax(0, 1fr)}
+  .cmp-columns article + article {border-left: none; border-top: 1px solid var(--line)}
+  .cmp-legend {gap: 14px; margin: 0; flex-wrap: wrap}
+  .cmp-status {justify-content: space-between}
+  .cmp-body {font-size: 15px; max-height: 40vh}
+  .cmp-types {width: 100%}
+  .cmp-types button {flex: 1; padding-inline: 8px}
+  .cmp-tools, .cmp-selectors, .cmp-status, .cmp-columns article {padding-inline: 15px}
+}
+
+    .sample-bar {background: white; border-bottom: 1px solid var(--line)}
+    .sample-inner, .sample-main {width: min(1120px, calc(100% - 64px)); margin: auto}
+    .sample-inner, .sample-brand, .sample-choice {display:flex; align-items:center; gap:12px}
+    .sample-inner {min-height:78px; justify-content:space-between; padding:14px 0; flex-wrap:wrap}
+    .sample-brand {font-size:21px; font-weight:750; letter-spacing:-.7px; color:var(--green-900)}
+    .sample-brand svg {width:38px; height:38px; stroke:none}
+    .sample-brand small {font-size:12px; font-weight:600; color:#537159; letter-spacing:0; border-left:1px solid #d5e0d4; padding-left:13px}
+    .sample-choice {font-size:13px; font-weight:600; color:var(--ink-soft)}
+    .sample-choice select {background:#f5f8f4; color:var(--green-900); font-weight:650; border:1px solid #d6e5d7; padding:10px 12px; border-radius:10px; cursor:pointer}
+    .sample-main {padding:26px 0 42px}
+    .sample-foot {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#53695c; margin:20px 2px 0; line-height:1.55}
+    .sample-checks {padding:20px 24px; margin-top:14px; font-size:14px}
+    .sample-checks ul {margin:12px 0 0; padding:0; list-style:none; display:grid; gap:6px}
+    .sample-checks button {text-align:left; font-size:14px; color:#136b3b; border:0; padding:6px 0; background:none}
+    .sample-checks button:hover {text-decoration:underline}
+    .sample-checks button.problem {color:#963d25}
+    @media print { .cmp-body {max-height:none; overflow:visible} .sample-foot button {display:none} body {-webkit-print-color-adjust:exact; print-color-adjust:exact} }
+    @media(max-width:700px){
+      .sample-inner, .sample-main {width:calc(100% - 28px)}
+      .sample-choice {width:100%; justify-content:space-between}
+      .sample-choice select {min-width:0; flex:1}
+      .sample-main {padding-top:12px}
+      .sample-brand {font-size:19px; gap:9px}
+      .sample-brand small {font-size:11px; padding-left:9px}
+    }
+  </style>
+</head>
+<body><svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 9h3m-3 4h2m7-4h3m-3 4h3m-3 3h2"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-8h6v8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9v6m4-10v14m4-16v18m4-14v10m4-13v16m4-11v6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 14h8M8 18h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 21v-2a5 5 0 0 1 10 0v2m5-15a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h7M11 17h7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v14m-6-6 6 6 6-6M4 19v2h16v-2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 14-2l1 5M4 12l1 5a8 8 0 0 0 14-2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 15v-4a9 9 0 0 1 18 0v4M3 15v4h4v-7H3v3zm18 0v4h-4v-7h4v3z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  </svg>
+  <header class="sample-bar">
+    <div class="sample-inner">
+      <div class="sample-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="MeetingNotes jelvény">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#329c43"/><stop offset="1" stop-color="#0b4e2c"/></linearGradient></defs>
+<rect width="80" height="80" rx="22" fill="url(#g)"/>
+<rect x="20" y="16" width="40" height="48" rx="9" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M28 28h24M28 37h9m15 0h-8M28 47h7m7 0h10M29 55h22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<path d="M38 26v23m-5-19v12m10-15v19m5-14v10" fill="none" stroke="#b8f8a3" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+MeetingNotes <small>Offline bemutató</small></div>
+      <label class="sample-choice">Példa
+        <select id="example">
+          <option value="0">Eltérő szövegek</option>
+          <option value="1">Azonos szövegek</option>
+          <option value="2">HTML szövegként</option>
+          <option value="3">Feldolgozás alatt</option>
+          <option value="4">Hiányzó összesítő</option>
+          <option value="" disabled>Egyéni választás</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="sample-main">
+    <section class="comparison" data-view="compare" id="compareView" aria-labelledby="compareTitle">
+          <div class="cmp-heading page-heading">
+            <div>
+              <span class="eyebrow">MEGBESZÉLÉSEK</span>
+              <h1 id="compareTitle">Összehasonlítás</h1>
+              <p>Válassz két különböző megbeszélést. Az eltérések automatikusan megjelennek.</p>
+            </div>
+            <button type="button" class="btn btn-subtle" data-refresh><svg aria-hidden="true"><use href="#i-refresh"/></svg>Frissítés</button>
+          </div>
+          <div class="panel cmp-panel">
+            <div class="cmp-tools">
+              <div class="cmp-types" role="group" aria-label="Összehasonlítandó szöveg">
+                <button type="button" data-kind="transcript" aria-pressed="true"><svg aria-hidden="true"><use href="#i-wave"/></svg>Átirat</button>
+                <button type="button" data-kind="summary" aria-pressed="false"><svg aria-hidden="true"><use href="#i-file"/></svg>Összesítő</button>
+              </div>
+              <label class="cmp-check"><input type="checkbox" data-highlight>Közös részek kiemelése</label>
+            </div>
+            <div class="cmp-selectors">
+              <label><span class="cmp-key">A</span><select data-select aria-label="A megbeszélés" disabled></select></label>
+              <button type="button" class="btn btn-subtle cmp-swap" data-swap aria-label="A két megbeszélés felcserélése" title="Megbeszélések felcserélése" disabled>
+                <svg aria-hidden="true"><use href="#i-swap"/></svg>
+              </button>
+              <label><span class="cmp-key">B</span><select data-select aria-label="B megbeszélés" disabled></select></label>
+            </div>
+            <div class="cmp-status">
+              <div role="status" aria-live="polite" data-message></div>
+              <div class="cmp-jump" data-jump hidden>
+                <button type="button" data-prev aria-label="Előző eltérés" title="Előző eltérés"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button type="button" data-next aria-label="Következő eltérés" title="Következő eltérés"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="cmp-legend" data-legend hidden>
+                <span><i>−</i>Csak az A-ban</span><span><i>+</i>Csak a B-ben</span>
+              </div>
+            </div>
+            <div class="cmp-columns" data-columns hidden>
+              <article aria-labelledby="cmpTitleA">
+                <header><span class="cmp-key">A</span><div><h2 id="cmpTitleA"></h2><p></p></div></header>
+                <div class="cmp-body" tabindex="0" role="region" aria-labelledby="cmpTitleA"></div>
+              </article>
+              <article aria-labelledby="cmpTitleB">
+                <header><span class="cmp-key">B</span><div><h2 id="cmpTitleB"></h2><p></p></div></header>
+                <div class="cmp-body" tabindex="0" role="region" aria-labelledby="cmpTitleB"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+    <div class="sample-foot">
+      <span>A bemutató kitalált megbeszéléseket használ. Minden adat a böngészőben marad.</span>
+      <button type="button" class="btn btn-soft" id="runCases">5 példa ellenőrzése</button>
+    </div>
+    <section class="panel sample-checks" aria-live="polite" id="caseResults" hidden>
+      <strong id="caseCount"></strong>
+      <ul id="caseList"></ul>
+    </section>
+  </main>
+  <script>/* W04 – Két saját megbeszélés összehasonlítása. Az API-t az alkalmazás adja át. */
+(() => {
+  'use strict';
+
+  // Szavak, számok és írásjelek. A szóköz nem önálló eltérés, az eredeti tördelés megmarad.
+  function tokenize(text) {
+    const pattern = /<\/?[\p{L}][^<>\n]*>|[\p{L}\p{N}\p{M}]+(?:[-’'][\p{L}\p{N}\p{M}]+)*|[^\s]/gu;
+    return Array.from(text.matchAll(pattern), m => ({
+      value: m[0].normalize('NFC'), start: m.index, end: m.index + m[0].length
+    }));
+  }
+
+  // A leghosszabb közös részsorozat (LCS) adja a két szöveg azonos sorrendű szavait.
+  // A közös elejét és végét kihagyjuk a mátrixból. A nagy fájloknál külön memóriakorlát van.
+  function changes(a, b) {
+    let i = 0, j = 0, endA = a.length, endB = b.length;
+    while (i < endA && j < endB && a[i].value === b[j].value) { i++; j++; }
+    while (endA > i && endB > j && a[endA - 1].value === b[endB - 1].value) { endA--; endB--; }
+    const first = i, width = endB - j + 1, cells = (endA - i + 1) * width;
+    const edits = [];
+    function record(fromA, fromB) {
+      if (i !== fromA || j !== fromB) edits.push([[fromA, i], [fromB, j]]);
+    }
+    if (i === endA || j === endB) {
+      i = endA; j = endB;
+      record(first, first);
+      return edits;
+    }
+
+    let table;
+    if (cells <= 2000000) {
+      table = new Uint16Array(cells);
+      for (let x = endA - 1; x >= first; x--) {
+        for (let y = endB - 1; y >= first; y--) {
+          const k = (x - first) * width + y - first;
+          table[k] = a[x].value === b[y].value ? table[k + width + 1] + 1
+            : Math.max(table[k + width], table[k + 1]);
+        }
+      }
+    }
+
+    let fromA = i, fromB = j;
+    while (i < endA && j < endB) {
+      if (a[i].value === b[j].value) {
+        record(fromA, fromB);
+        fromA = ++i; fromB = ++j;
+      } else if (table) {
+        const k = (i - first) * width + j - first;
+        if (table[k + width] >= table[k + 1]) i++; else j++;
+      } else {
+        // Hosszú átiratnál a legközelebbi közös három szót keressük egy kis ablakban.
+        // Ha nincs kapaszkodó, 32 elemmel lépünk tovább. Az illesztés ilyenkor közelítő.
+        const match = nextAnchor(a, b, i, j, endA, endB);
+        i = match ? match[0] : Math.min(i + 32, endA);
+        j = match ? match[1] : Math.min(j + 32, endB);
+      }
+    }
+    i = endA; j = endB;
+    record(fromA, fromB);
+    return edits;
+  }
+
+  function nextAnchor(a, b, i, j, endA, endB) {
+    const key = (tokens, x) => tokens[x].value + '\n' + tokens[x + 1].value + '\n' + tokens[x + 2].value;
+    const positions = new Map();
+    for (let y = j; y < Math.min(endB - 2, j + 96); y++) {
+      const phrase = key(b, y);
+      if (!positions.has(phrase)) positions.set(phrase, y);
+    }
+    let best = null;
+    for (let x = i; x < Math.min(endA - 2, i + 96); x++) {
+      const y = positions.get(key(a, x));
+      if (y !== undefined && (!best || x + y < best[0] + best[1])) best = [x, y];
+    }
+    return best;
+  }
+
+  // A szöveg egyetlen karakteréből sem készül HTML-kód. A jelölőket mi hozzuk létre.
+  function draw(body, text, tokens, edits, side) {
+    const fragment = document.createDocumentFragment();
+    let offset = 0;
+    for (const edit of edits) {
+      const [start, end] = edit[side];
+      const left = tokens[start]?.start ?? text.length;
+      const right = start === end ? left : tokens[end - 1].end;
+      fragment.append(text.slice(offset, left));
+      const mark = document.createElement(start === end ? 'span' : side === 0 ? 'del' : 'ins');
+      mark.textContent = text.slice(left, right);
+      fragment.append(mark);
+      offset = right;
+    }
+    fragment.append(text.slice(offset));
+    body.replaceChildren(fragment);
+  }
+
+  function dateLabel(job, item) {
+    const date = new Date(job?.started_at);
+    const started = Boolean(job?.started_at) && !Number.isNaN(date.getTime());
+    // A MeetingJobs.CreatedAtUtc SQLite-ból időzónajel nélkül is érkezhet.
+    const raw = String(item.time || item.createdAtUtc || '');
+    const time = started ? date : new Date(/^\d{4}-\d\d-\d\dT[\d:.]+$/.test(raw) ? raw + 'Z' : raw);
+    if (Number.isNaN(time.getTime())) return 'Nincs megadott időpont';
+    const label = time.toLocaleString('hu-HU', {
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    return started ? label : 'Feltöltve ' + label;
+  }
+
+  function friendlyError(error) {
+    switch (error.status) {
+      case 401: return 'Jelentkezz be újra.';
+      case 403: case 404: return 'A megbeszélés már nem érhető el. Frissítsd a listát.';
+      case 429: return 'Túl sok kérés érkezett. Próbáld újra később.';
+      default: return 'Nem sikerült elérni a szolgáltatást. Próbáld újra a Frissítés gombbal.';
+    }
+  }
+
+  async function loadSide(api, item, kind, signal) {
+    const path = '/meetings/' + encodeURIComponent(item.id);
+    let job;
+    try {
+      job = await api(path, {signal});
+      if (!job || job.id !== item.id) throw new Error('Érvénytelen állapotválasz');
+      const available = job['has_' + kind];
+      const name = kind === 'summary' ? 'összesítő' : 'átirat';
+      if (available !== true && ['queued', 'running'].includes(job.status)) {
+        return {job, issue: 'A feldolgozás még tart. Frissítsd az eredményt később.'};
+      }
+      if (available === false && ['failed', 'canceled', 'interrupted'].includes(job.status)) {
+        return {job, issue: 'A feldolgozás megszakadt. Nem készült ' + name + '.'};
+      }
+      if (available === false) return {job, issue: 'Ehhez a megbeszéléshez nem készült ' + name + '.'};
+      const text = await api(path + '/' + kind, {signal});
+      if (typeof text !== 'string' || !text.trim()) return {job, issue: 'Az eredmény üres.'};
+      return {job, text};
+    } catch (error) {
+      if (signal.aborted) throw error;
+      return {job, issue: job && error.status === 404 ? 'A kiválasztott szöveg még nem érhető el.' : friendlyError(error)};
+    }
+  }
+
+  function create(root, api, hiddenIds = () => []) {
+    const get = selector => root.querySelector(selector);
+    const all = selector => Array.from(root.querySelectorAll(selector));
+    const selects = all('[data-select]'), types = all('[data-kind]');
+    const refresh = get('[data-refresh]'), swap = get('[data-swap]');
+    const columns = get('[data-columns]'), bodies = all('.cmp-body');
+    const message = get('[data-message]'), legend = get('[data-legend]');
+    const jump = get('[data-jump]'), highlight = get('[data-highlight]');
+    const meetings = new Map();
+    let kind = 'transcript', request, timer, count = 0, current = -1;
+
+    function startRequest() {
+      request = new AbortController();
+      timer = setTimeout(() => {
+        resetResult();
+        refresh.disabled = false;
+        message.className = 'cmp-warn';
+        message.textContent = 'A szolgáltatás nem válaszolt időben. Próbáld újra a Frissítés gombbal.';
+      }, 30000);
+      return request.signal;
+    }
+
+    // Új választás, kilépés vagy másik fiók esetén a lassú régi válasz nem írhat a nézetbe.
+    function resetResult() {
+      clearTimeout(timer);
+      request?.abort();
+      count = 0; current = -1;
+      columns.hidden = legend.hidden = jump.hidden = true;
+      columns.classList.remove('has-pair');
+      highlight.disabled = true;
+      message.textContent = '';
+      message.className = '';
+      for (const el of all('article h2, article p, .cmp-body')) el.replaceChildren();
+    }
+    function clear() {
+      resetResult();
+      meetings.clear();
+      for (const select of selects) {
+        select.replaceChildren(new Option('Válassz megbeszélést…', ''));
+        select.disabled = true;
+      }
+      refresh.disabled = swap.disabled = true;
+      kind = 'transcript';
+      types.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
+      highlight.checked = false;
+      columns.classList.remove('show-common');
+    }
+    async function open(chosen = selects.map(s => s.value)) {
+      resetResult();
+      const signal = startRequest();
+      refresh.disabled = swap.disabled = true;
+      meetings.clear();
+      for (const select of selects) {
+        select.replaceChildren(new Option('Válassz megbeszélést…', ''));
+        select.disabled = true;
+      }
+      message.textContent = 'Megbeszélések betöltése…';
+      try {
+        const list = await api('/meetings', {signal});
+        if (signal.aborted) return;
+        if (!Array.isArray(list)) throw new Error('Érvénytelen lista');
+        const hidden = new Set(hiddenIds());
+        for (const item of list) {
+          if (typeof item?.id === 'string' && /^[a-f0-9]{32}$/i.test(item.id) && !hidden.has(item.id)) {
+            meetings.set(item.id, item);
+          }
+        }
+        selects.forEach((select, index) => {
+          for (const item of meetings.values()) {
+            select.add(new Option((item.title || item.id) + ' · ' + dateLabel(null, item), item.id));
+          }
+          if (meetings.has(chosen[index])) select.value = chosen[index];
+          select.disabled = meetings.size < 2;
+        });
+      } catch (error) {
+        if (!signal.aborted) {
+          message.className = 'cmp-warn';
+          message.textContent = friendlyError(error);
+        }
+        return;
+      } finally {
+        if (!signal.aborted) {
+          clearTimeout(timer);
+          refresh.disabled = false;
+        }
+      }
+      await compare();
+    }
+
+    async function compare() {
+      if (refresh.disabled) return;
+      resetResult();
+      const ids = selects.map(select => select.value);
+      selects.forEach((select, index) => {
+        for (const option of select.options) option.disabled = !!option.value && option.value === ids[1 - index];
+      });
+      const items = ids.map(id => meetings.get(id));
+      swap.disabled = !items.every(Boolean) || ids[0] === ids[1];
+      if (meetings.size < 2) {
+        message.textContent = meetings.size === 0 ? 'Még nincs elérhető megbeszélés. Az összehasonlításhoz kettő szükséges.'
+          : 'Egy megbeszélés érhető el. Az összehasonlításhoz még egy szükséges.';
+        return;
+      }
+      if (swap.disabled) {
+        message.textContent = 'A két oszlophoz válassz két különböző megbeszélést.';
+        return;
+      }
+      const signal = startRequest();
+      message.textContent = 'Szövegek betöltése…';
+      try {
+        const pair = await Promise.all(items.map(item => loadSide(api, item, kind, signal)));
+        if (signal.aborted) return;
+        clearTimeout(timer);
+        pair.forEach(({job, text, issue}, side) => {
+          const article = bodies[side].closest('article');
+          article.querySelector('h2').textContent = items[side].title || job?.title || items[side].id;
+          article.querySelector('p').textContent = dateLabel(job, items[side]);
+          bodies[side].classList.toggle('cmp-issue', !!issue);
+          bodies[side].textContent = issue || text;
+          bodies[side].scrollTop = 0;
+        });
+        columns.hidden = false;
+        if (pair.some(result => result.issue)) {
+          message.className = 'cmp-warn';
+          message.textContent = 'Az összehasonlításhoz mindkét szövegnek elérhetőnek kell lennie.';
+          return;
+        }
+        const tokens = pair.map(result => tokenize(result.text));
+        const edits = changes(tokens[0], tokens[1]);
+        count = edits.length;
+        pair.forEach((result, side) => draw(bodies[side], result.text, tokens[side], edits, side));
+        columns.classList.add('has-pair');
+        highlight.disabled = false;
+        legend.hidden = jump.hidden = count === 0;
+        message.textContent = count ? count + ' eltérés' :
+          pair[0].text === pair[1].text ? 'A két szöveg azonos.' : 'A szavak és az írásjelek azonosak.';
+      } catch (error) {
+        if (!signal.aborted) {
+          resetResult();
+          message.className = 'cmp-warn';
+          message.textContent = 'A szövegeket nem sikerült összehasonlítani. Próbáld újra.';
+        }
+      }
+    }
+
+    function move(step) {
+      if (!count) return;
+      current = current === -1 ? (step > 0 ? 0 : count - 1) : (current + step + count) % count;
+      message.textContent = (current + 1) + ' / ' + count + ' eltérés';
+      for (const body of bodies) {
+        body.querySelector('.cmp-active')?.classList.remove('cmp-active');
+        const mark = body.children[current];
+        mark.classList.add('cmp-active');
+        body.scrollTop = mark.offsetTop - body.clientHeight / 3;
+      }
+    }
+    selects.forEach(select => select.addEventListener('change', compare));
+    refresh.addEventListener('click', () => open());
+    swap.addEventListener('click', () => {
+      [selects[0].value, selects[1].value] = [selects[1].value, selects[0].value];
+      compare();
+    });
+    types.forEach(button => button.addEventListener('click', () => {
+      if (button.dataset.kind === kind) return;
+      kind = button.dataset.kind;
+      types.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
+      compare();
+    }));
+    highlight.addEventListener('change', () => columns.classList.toggle('show-common', highlight.checked));
+    get('[data-prev]').addEventListener('click', () => move(-1));
+    get('[data-next]').addEventListener('click', () => move(1));
+    clear();
+    return {open, clear};
+  }
+
+  window.MeetingComparison = Object.freeze({create});
+})();
+</script>
+  <script>
+    'use strict';
+    const samples = [{"title": "Téli vacsora – első egyeztetés", "started_at": "2026-12-02T10:00", "transcript": "Pénteken 48 vendéget várunk a nagyteremben. A vacsora 18 órakor kezdődik.\n\nA menü sütőtökkrémlevessel indul. A főétel rozmaringos csirkemell, mellé burgonyapürét adunk. A vegetáriánus vendégek zöldséges lasagnét kapnak.\n\nA desszert almás pite lesz. A végleges létszámot szerdán egyeztetjük.", "summary": "Létszám: 48 fő\nKezdés: péntek, 18 óra\nKöret: burgonyapüré\nDesszert: almás pite\nLétszámzárás: szerda"}, {"title": "Téli vacsora – végleges menü", "started_at": "2026-12-04T14:30", "transcript": "Pénteken 54 vendéget várunk a nagyteremben. A vacsora 19 órakor kezdődik.\n\nA menü sütőtökkrémlevessel indul. A főétel rozmaringos csirkemell, mellé basmati rizst adunk. A vegetáriánus vendégek zöldséges lasagnét kapnak.\n\nA desszert tiramisu lesz. A végleges létszámot szerdán egyeztetjük.", "summary": "Létszám: 54 fő\nKezdés: péntek, 19 óra\nKöret: basmati rizs\nDesszert: tiramisu\nLétszámzárás: szerda"}, {"title": "Téli vacsora – visszaigazolás", "started_at": "2026-12-05T09:15", "transcript": "Pénteken 54 vendéget várunk a nagyteremben. A vacsora 19 órakor kezdődik.\n\nA menü sütőtökkrémlevessel indul. A főétel rozmaringos csirkemell, mellé basmati rizst adunk. A vegetáriánus vendégek zöldséges lasagnét kapnak.\n\nA desszert tiramisu lesz. A végleges létszámot szerdán egyeztetjük.", "summary": "Létszám: 54 fő\nKezdés: péntek, 19 óra\nKöret: basmati rizs\nDesszert: tiramisu\nLétszámzárás: szerda"}, {"title": "Webes étlap – szövegterv", "started_at": "2026-12-06T09:30", "transcript": "Az étlapon a következő sor szerepel:\n\n\u003cstrong>Napi ajánlat\u003c/strong>\n\nA foglalás gomb a lap aljára kerül.", "summary": "A cím szövege: \u003cstrong>Napi ajánlat\u003c/strong>"}, {"title": "Webes étlap – ellenőrzés", "started_at": "2026-12-07T10:00", "transcript": "Az étlapon a következő sor szerepel:\n\n\u003cstrong>Téli ajánlat\u003c/strong>\n\u003cscript>document.title = 'Váratlan módosítás'\u003c/script>\n\nA foglalás gomb a lap aljára kerül.", "summary": "A cím szövege: \u003cstrong>Téli ajánlat\u003c/strong>"}, {"title": "Év végi rendezvény – beosztás", "started_at": "2026-12-08T15:00", "status": "running"}, {"title": "Téli vacsora – helyszínbejárás", "started_at": "2026-12-09T12:15", "transcript": "Pénteken 54 vendéget várunk a nagyteremben. A vacsora 19 órakor kezdődik.\n\nA bejárat mellett helyezzük el az ültetési rendet."}];
+    const items = samples.map((s, i) => ({
+      ...s, id: (i+1).toString(16).padStart(32,'0'), time: s.started_at + ':00+01:00',
+      status: s.status || 'completed', has_transcript: !!s.transcript, has_summary: !!s.summary
+    }));
+    async function readSample(path) {
+      if (path === '/meetings') return items.map(({id,title,time}) => ({id,title,time}));
+      const [, , id, kind] = path.split('/');
+      const job = items.find(m => m.id === id);
+      if (!job) throw Object.assign(new Error('Nincs ilyen minta'), {status:404});
+      return kind ? job[kind] : job;
+    }
+    const root = document.getElementById('compareView');
+    const view = window.MeetingComparison.create(root, readSample);
+    const example = document.getElementById('example');
+    const pairs = [[0,1],[1,2],[3,4],[1,5],[1,6]];
+    function chooseExample() {
+      const index = Number(example.value);
+      view.clear();
+      if (index === 4) root.querySelector('[data-kind="summary"]').click();
+      view.open(pairs[index].map(i => items[i].id));
+    }
+    example.addEventListener('change', chooseExample);
+    root.addEventListener('change', e => { if (e.target.matches('[data-select]')) example.value = ''; });
+    root.querySelector('[data-swap]').addEventListener('click', () => {example.value = '';});
+    root.querySelectorAll('[data-kind]').forEach(button => button.addEventListener('click', () => {
+      if (example.value === '4' && button.dataset.kind === 'transcript') example.value = '';
+    }));
+    chooseExample();
+
+    // A tesztek ugyanazt a nézetet futtatják egy különálló példányon. Az éppen olvasott
+    // összehasonlítást nem változtatják meg. Az eredményre kattintva megnyílik a példa.
+    const run = document.getElementById('runCases');
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      const report = document.getElementById('caseResults');
+      const list = document.getElementById('caseList');
+      const title = document.getElementById('caseCount');
+      report.hidden = false;
+      list.replaceChildren();
+      title.textContent = 'Ellenőrzés folyamatban…';
+      const checks = [
+        ['Négy változás a létszámtól a desszertig', (a,b) =>
+          Array.from(a.querySelectorAll('del'), el => el.textContent).join('|') === '48|18|burgonyapürét|almás pite' &&
+          Array.from(b.querySelectorAll('ins'), el => el.textContent).join('|') === '54|19|basmati rizst|tiramisu'],
+        ['Azonos szövegek hamis eltérés nélkül', (a,b) => a.textContent.length > 0 &&
+          a.textContent === b.textContent && !a.querySelector('del') && !b.querySelector('ins')],
+        ['A HTML-jelölések szövegként olvashatók', (a,b) =>
+          b.textContent === samples[4].transcript && !a.querySelector('strong,script') && !b.querySelector('strong,script')],
+        ['A folyamatban lévő feldolgozás jelzése', (a,b) =>
+          a.textContent === samples[1].transcript && b.textContent.includes('még tart') && !a.querySelector('del')],
+        ['Hiányzó összesítő jelzése', (a,b) => a.textContent === samples[1].summary &&
+          b.textContent.includes('nem készült összesítő') && !a.querySelector('del')]
+      ];
+      let success = 0;
+      for (const [i, [name, check]] of checks.entries()) {
+        const testRoot = root.cloneNode(true);
+        const testView = window.MeetingComparison.create(testRoot, readSample);
+        let ok = false;
+        try {
+          if (i === 4) testRoot.querySelector('[data-kind="summary"]').click();
+          await testView.open(pairs[i].map(index => items[index].id));
+          ok = !testRoot.querySelector('[data-columns]').hidden && check(...testRoot.querySelectorAll('.cmp-body'));
+        } finally {
+          testView.clear();
+        }
+        const row = document.createElement('li');
+        const button = document.createElement('button');
+        button.textContent = (ok ? '✓ Sikeres · ' : '✗ Sikertelen · ') + name;
+        button.classList.toggle('problem', !ok);
+        button.addEventListener('click', () => {
+          example.value = String(i);
+          chooseExample();
+          root.scrollIntoView({block:'start'});
+        });
+        row.append(button);
+        list.append(row);
+        if (ok) success++;
+      }
+      title.textContent = success + ' / ' + checks.length + ' sikeres ellenőrzés. A példák kattintással megnyithatók.';
+      run.disabled = false;
+      report.scrollIntoView({block:'nearest'});
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Téli vacsora – első egyeztetés",
+    "started_at": "2026-12-02T10:00",
+    "transcript": "Pénteken 48 vendéget várunk a nagyteremben. A vacsora 18 órakor kezdődik.\n\nA menü sütőtökkrémlevessel indul. A főétel rozmaringos csirkemell, mellé burgonyapürét adunk. A vegetáriánus vendégek zöldséges lasagnét kapnak.\n\nA desszert almás pite lesz. A végleges létszámot szerdán egyeztetjük.",
+    "summary": "Létszám: 48 fő\nKezdés: péntek, 18 óra\nKöret: burgonyapüré\nDesszert: almás pite\nLétszámzárás: szerda"
+  },
+  {
+    "title": "Téli vacsora – végleges menü",
+    "started_at": "2026-12-04T14:30",
+    "transcript": "Pénteken 54 vendéget várunk a nagyteremben. A vacsora 19 órakor kezdődik.\n\nA menü sütőtökkrémlevessel indul. A főétel rozmaringos csirkemell, mellé basmati rizst adunk. A vegetáriánus vendégek zöldséges lasagnét kapnak.\n\nA desszert tiramisu lesz. A végleges létszámot szerdán egyeztetjük.",
+    "summary": "Létszám: 54 fő\nKezdés: péntek, 19 óra\nKöret: basmati rizs\nDesszert: tiramisu\nLétszámzárás: szerda"
+  },
+  {
+    "title": "Téli vacsora – visszaigazolás",
+    "started_at": "2026-12-05T09:15",
+    "transcript": "Pénteken 54 vendéget várunk a nagyteremben. A vacsora 19 órakor kezdődik.\n\nA menü sütőtökkrémlevessel indul. A főétel rozmaringos csirkemell, mellé basmati rizst adunk. A vegetáriánus vendégek zöldséges lasagnét kapnak.\n\nA desszert tiramisu lesz. A végleges létszámot szerdán egyeztetjük.",
+    "summary": "Létszám: 54 fő\nKezdés: péntek, 19 óra\nKöret: basmati rizs\nDesszert: tiramisu\nLétszámzárás: szerda"
+  },
+  {
+    "title": "Webes étlap – szövegterv",
+    "started_at": "2026-12-06T09:30",
+    "transcript": "Az étlapon a következő sor szerepel:\n\n<strong>Napi ajánlat</strong>\n\nA foglalás gomb a lap aljára kerül.",
+    "summary": "A cím szövege: <strong>Napi ajánlat</strong>"
+  },
+  {
+    "title": "Webes étlap – ellenőrzés",
+    "started_at": "2026-12-07T10:00",
+    "transcript": "Az étlapon a következő sor szerepel:\n\n<strong>Téli ajánlat</strong>\n<script>document.title = 'Váratlan módosítás'</script>\n\nA foglalás gomb a lap aljára kerül.",
+    "summary": "A cím szövege: <strong>Téli ajánlat</strong>"
+  },
+  {
+    "title": "Év végi rendezvény – beosztás",
+    "started_at": "2026-12-08T15:00",
+    "status": "running"
+  },
+  {
+    "title": "Téli vacsora – helyszínbejárás",
+    "started_at": "2026-12-09T12:15",
+    "transcript": "Pénteken 54 vendéget várunk a nagyteremben. A vacsora 19 órakor kezdődik.\n\nA bejárat mellett helyezzük el az ültetési rendet."
+  }
+]
