@@ -2,6 +2,8 @@
 
 **Gábor Dénes Egyetem** · Webalkalmazás-fejlesztés (EA60, LA60) · 2026/2027. tanév, őszi félév
 
+> **Megjegyzés:** A dokumentum formázásához és szerkezeti kialakításához mesterséges intelligencia (ChatGPT) segítségét vettem igénybe.
+
 Az Omega Meeting Notes webalkalmazást a W04 feladat keretében az **Összehasonlítás** nézettel bővítettem. Az eredeti felületen egyszerre egy megbeszélés eredményeit lehetett megtekinteni. Az új nézetben a bejelentkezett felhasználó két saját megbeszélés átiratát vagy összesítőjét olvashatja egymás mellett, a változások kiemelésével.
 
 ## A funkció bemutatása
@@ -112,6 +114,7 @@ A százalék a szavak sorrendjét is figyelembe veszi. Az írásjelek eltérése
 | [compare.css](MeetingNotes_HTML5/css/compare.css) | Új stíluslap az eltérések jelöléséhez és az oszlopok képernyőmérethez igazításához. |
 | [W04_INDITAS.bat](W04_INDITAS.bat) és [helyi_inditas.py](Bemutato/helyi_inditas.py) | A helyi tesztkörnyezet elindítása és a [mintaadatok](Bemutato/mintak.json) betöltése. |
 | [W04_bemutato.html](W04_bemutato.html) | A webkliensből az [osszeallit.py](Bemutato/osszeallit.py) segítségével előállított önálló bemutató, amely a számlálókat és a szóegyezést is megjeleníti. |
+| [MeetingNotesAPI.csproj](MeetingNotesAPI_NET10/MeetingNotesAPI/MeetingNotesAPI.csproj) | Az ASP.NET Core Identity és az Entity Framework Core SQLite csomagokat 10.0.14-ről 10.0.16-ra frissítettem az ismert biztonsági probléma megszüntetése és a verziók egységessége érdekében. |
 
 ## Tesztelés és eredmények
 
