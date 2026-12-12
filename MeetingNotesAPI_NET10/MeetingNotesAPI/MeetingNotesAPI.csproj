@@ -21,8 +21,8 @@
   <ItemGroup>
     <!-- TANANYAG: A Swashbuckle.AspNetCore biztosítja az interaktív Swagger/OpenAPI felületet. -->
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.14" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
     <!-- A 2.1.11 verzio NU1903 figyelmezteteset a javitott SQLitePCLRaw csomaggal szuntetjuk meg. -->
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
   </ItemGroup>
